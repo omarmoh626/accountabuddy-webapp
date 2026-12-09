@@ -1,4 +1,5 @@
 /* ---------- Interactive phone demo ---------- */
+if (document.getElementById('screen')) {
 const screenEl = document.getElementById('screen');
 const demo = { cat: 'Fitness', target: 3, done: 1, chat: [
   { me: false, t: "Hey! I'm Priya. Also trying to get consistent. What's your goal?" },
@@ -64,8 +65,10 @@ screenEl.addEventListener('click', e => {
   show(current);
 });
 show('goal');
+}
 
 /* ---------- Web dashboard (saved per browser) ---------- */
+if (document.getElementById('goals')) {
 const KEY = 'ab-goals-v1';
 const sample = () => [
   { id: 1, name: 'Run 3 times a week', target: 24, done: 17, last: null },
@@ -116,15 +119,17 @@ document.getElementById('reset').addEventListener('click', () => {
   goals = sample(); save(); renderGoals(); armed = false; note.hidden = true;
 });
 renderGoals();
+}
 
 /* ---------- Blog ---------- */
+if (document.getElementById('posts')) {
 const posts = [
   { tag: 'Technique', mins: 5, color: 'var(--you)', mark: 'SMART', title: 'How to write a goal your buddy can actually check',
     blurb: 'Vague goals are hard to hold anyone to. Here is how to make yours measurable.',
     body: `<p>"Get healthier" is a wish. "Walk 8,000 steps on 5 days this week" is a goal your buddy can ask about. The difference is whether someone else can tell if you did it.</p>
       <ol><li><b>Specific:</b> name the action, not the feeling.</li><li><b>Measurable:</b> pick a number your app can log.</li><li><b>Achievable:</b> start at 70% of what you think you can do.</li><li><b>Relevant:</b> tie it to why you started.</li><li><b>Time-bound:</b> set an end date for your next monthly check-in.</li></ol>
       <p>Share the final version with your buddy and ask: "Could you tell if I did this?" If the answer is yes, you're ready.</p>` },
-  { tag: 'Success story', mins: 4, color: 'var(--buddy)', mark: '90 days', title: 'Two strangers, one 90-day writing streak',
+  { tag: 'Example story', mins: 4, color: 'var(--buddy)', mark: '90 days', title: 'Example: one 90-day writing streak',
     blurb: 'Maya and Theo were matched in January. By April they had both finished first drafts.',
     body: `<p>Maya wanted to finish a novel draft. Theo was writing a thesis. They had nothing in common except needing to write 500 words a day.</p>
       <p>They agreed on a simple rule: post your word count before 10pm, and if one of you misses, the other sends a single sentence prompt the next morning. "Some mornings the prompt was the only reason I opened the doc," Theo said.</p>
@@ -133,7 +138,7 @@ const posts = [
     blurb: 'Missing a day is normal. Missing two is where habits break. Here is how buddies help.',
     body: `<p>Streaks feel great until they end. Then it is easy to think "I already broke it" and stop completely.</p>
       <p>The never-miss-twice rule changes the target: you are allowed to miss one day, but never two in a row. In AccountaBuddy, when you miss a check-in your buddy gets a gentle nudge to reach out the next day.</p>
-      <p>Our data shows pairs who follow this rule are almost twice as likely to still be active at week 12.</p>` }
+      <p>The point is to restart quickly, with someone who notices.</p>` }
 ];
 const postsEl = document.getElementById('posts'), reader = document.getElementById('reader');
 postsEl.innerHTML = posts.map((p, i) => `<button class="post" data-i="${i}">
@@ -147,8 +152,10 @@ postsEl.addEventListener('click', e => {
   reader.scrollIntoView({ behavior: 'smooth', block: 'start' });
   document.getElementById('close-reader').onclick = () => { reader.hidden = true; postsEl.scrollIntoView({ block: 'start' }); };
 });
+}
 
 /* ---------- Signup + sharing ---------- */
+if (document.getElementById('signup-form')) {
 document.getElementById('signup-form').addEventListener('submit', e => {
   e.preventDefault();
   const name = document.getElementById('s-name').value.trim();
@@ -161,7 +168,7 @@ document.getElementById('signup-form').addEventListener('submit', e => {
 const shareText = "I'm using AccountaBuddy to stay on track with my goals. It matches you with an accountability partner. Want to be buddies?";
 const enc = encodeURIComponent(shareText);
 document.getElementById('sh-x').href = `https://twitter.com/intent/tweet?text=${enc}`;
-document.getElementById('sh-fb').href = `https://www.facebook.com/sharer/sharer.php?quote=${enc}&u=${encodeURIComponent('https://www.apple.com/app-store/')}`;
+document.getElementById('sh-fb').href = `https://www.facebook.com/sharer/sharer.php?quote=${enc}&u=${encodeURIComponent('https://omarmoh626.github.io/accountabuddy-webapp/')}`;
 document.getElementById('sh-li').href = `https://www.linkedin.com/feed/?shareActive=true&text=${enc}`;
 document.getElementById('sh-copy').addEventListener('click', async e => {
   const b = e.currentTarget;
@@ -169,3 +176,5 @@ document.getElementById('sh-copy').addEventListener('click', async e => {
   catch { b.textContent = 'Copy blocked: select the text above'; }
   setTimeout(() => b.textContent = 'Copy invite text', 2000);
 });
+}
+
