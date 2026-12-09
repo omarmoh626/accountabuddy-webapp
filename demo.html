@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo | AccountaBuddy</title>
+<meta name="description" content="AccountaBuddy matches you with an accountability partner to help you reach your fitness, work and personal goals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"><span></span><span></span></span>AccountaBuddy</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="demo.html" aria-current="page">Demo</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="stories.html">Stories</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap"><img class="banner" src="images/demo.svg" alt="Phone screens showing a goal checklist" width="1200" height="320"></div>
+<div class="wrap page-head"><h1>Demo</h1><p class="lede">Set a goal, meet a sample buddy, check in and chat.</p></div>
+<section id="demo">
+    <div class="wrap demo-grid">
+      <div class="demo-tabs">
+        <div class="section-head" style="margin-bottom:20px">
+          <span class="eyebrow">Interactive demo</span>
+          <h2>Try the app right here.</h2>
+          <p class="lede">Tap through the screens. The buttons inside the phone work.</p>
+        </div>
+        <div role="tablist" aria-label="Demo screens" style="display:grid;gap:10px">
+          <button class="demo-tab" role="tab" aria-selected="true" data-screen="goal" id="tab-goal"><b>1. Set your goal</b><span>Choose a category and a weekly target.</span></button>
+          <button class="demo-tab" role="tab" aria-selected="false" data-screen="match" id="tab-match"><b>2. Meet your buddy</b><span>See who you've been paired with and why.</span></button>
+          <button class="demo-tab" role="tab" aria-selected="false" data-screen="checkin" id="tab-checkin"><b>3. Check in</b><span>Log today and watch your progress move.</span></button>
+          <button class="demo-tab" role="tab" aria-selected="false" data-screen="chat" id="tab-chat"><b>4. Cheer each other on</b><span>Send a quick message to your buddy.</span></button>
+        </div>
+      </div>
+      <div class="phone" aria-live="polite">
+        <div class="screen">
+          <div class="screen-bar"><span>9:41</span><span>AccountaBuddy</span></div>
+          <div class="screen-body" id="screen"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AccountaBuddy. Concept website for a class project.</span>
+    <span>Fitness · Work · Personal growth</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

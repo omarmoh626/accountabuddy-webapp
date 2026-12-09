@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard | AccountaBuddy</title>
+<meta name="description" content="AccountaBuddy matches you with an accountability partner to help you reach your fitness, work and personal goals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-mark"><span></span><span></span></span>AccountaBuddy</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="demo.html">Demo</a>
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="stories.html">Stories</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap"><img class="banner" src="images/dashboard.svg" alt="Progress bar chart" width="1200" height="320"></div>
+<div class="wrap page-head"><h1>Dashboard</h1><p class="lede">Your goals, saved in this browser.</p></div>
+<section class="dash" id="dashboard">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Web dashboard preview</span>
+        <h2>Track your goals from any browser.</h2>
+        <p class="lede">This is a working preview. Add a goal, log check-ins, and your progress is saved in this browser.</p>
+      </div>
+      <div class="dash-shell">
+        <div class="goals" id="goals"></div>
+        <div class="side">
+          <div class="stat-row">
+            <div class="stat"><b id="st-total">0</b><span>check-ins logged</span></div>
+            <div class="stat"><b id="st-done">0</b><span>goals completed</span></div>
+          </div>
+          <form class="panel" id="goal-form">
+            <h3>Add a goal</h3>
+            <label for="g-name">Goal</label>
+            <input id="g-name" required maxlength="60" placeholder="e.g. Read 20 pages a day">
+            <label for="g-target">Check-ins to finish</label>
+            <input id="g-target" type="number" min="1" max="365" value="20" required>
+            <button class="btn btn-primary" type="submit">Add goal</button>
+          </form>
+          <button class="icon-btn" id="reset" type="button">Reset to sample goals</button>
+          <p class="note" id="reset-note" hidden>Click again to confirm reset.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AccountaBuddy. Concept website for a class project.</span>
+    <span>Fitness · Work · Personal growth</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
